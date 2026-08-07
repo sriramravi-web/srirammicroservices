@@ -118,7 +118,9 @@ namespace Ordering.Mappers
                 CardNumber = message.CardNumber!,
                 Expiration = message.Expiration!,
                 Cvv = message.Cvv!,
-                PaymentMethod = message.PaymentMethod ?? 0
+                PaymentMethod = message.PaymentMethod ?? 0,
+
+                CorrelationId = message.CorrelationId
             };
         }
 
@@ -140,7 +142,7 @@ namespace Ordering.Mappers
                 Expiration = order.Expiration,
                 Cvv = order.Cvv,
                 PaymentMethod = (int)order.PaymentMethod,
-                Status = order.Status.ToString(),   
+                Status = order.Status.ToString(),
                 CorrelationId = correlationId,
                 CreationDate = DateTime.UtcNow
             };

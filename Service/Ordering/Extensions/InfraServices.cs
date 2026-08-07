@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using Ordering.Data;
 using Ordering.Repositories;
@@ -12,8 +8,17 @@ namespace Ordering.Extensions
     {
         public static IServiceCollection AddInfraServices(this IServiceCollection services, IConfiguration configuration)
         {
-            services.AddDbContext<OrderContext>(options => options.UseSqlServer(configuration.GetConnectionString("OrderingConnectionString"),
-            sqlServerOptionsAction => sqlServerOptionsAction.EnableRetryOnFailure()));
+            services.AddDbContext<OrderContext>(options =>
+                options.UseSqlServer(
+                    configuration.GetConnectionString("OrderingConnectionString"),
+                    sqlServerOptions =>
+                    {
+                        sqlServerOptions.EnableRetryOnFailure(
+                            maxRetryCount: 5,
+                            maxRetryDelay: TimeSpan.FromSeconds(10),
+                            errorNumbersToAdd: null
+                        );
+                    }));
 
             services.AddScoped(typeof(IAsyncRepository<>), typeof(RepositoryBase<>));
             services.AddScoped<IOrderRepository, OrderRepository>();

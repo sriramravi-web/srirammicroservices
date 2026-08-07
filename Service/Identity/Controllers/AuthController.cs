@@ -36,7 +36,7 @@ namespace Identity.Controllers
                 return BadRequest(result.Errors);
             }
 
-            return Ok("Registration Successful!");
+            return Ok(new { message = "Registration Successful!" });
         }
 
         [HttpPost("login")]

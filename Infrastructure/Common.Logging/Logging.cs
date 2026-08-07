@@ -4,7 +4,7 @@ using Serilog;
 using Serilog.Events;
 using Serilog.Exceptions;
 using Serilog.Sinks.Elasticsearch;
-
+using Serilog.Debugging;
 namespace Common.Logging
 {
     public static class Logging
@@ -12,6 +12,7 @@ namespace Common.Logging
         public static Action<HostBuilderContext, LoggerConfiguration> ConfigureLogger =>
             (context, loggerConfiguration) =>
             {
+                SelfLog.Enable(Console.Error);
                 var env = context.HostingEnvironment;
                 loggerConfiguration.MinimumLevel.Information()
                     .Enrich.FromLogContext()
@@ -40,7 +41,7 @@ namespace Common.Logging
                     {
                         AutoRegisterTemplate = true,
                         AutoRegisterTemplateVersion = AutoRegisterTemplateVersion.ESv8,
-                        IndexFormat = "ecommerce-logs-{0:yyyy:MM.dd}",
+                        IndexFormat = "ecommerce-logs-{0:yyyy-MM-dd}",
                         MinimumLogEventLevel = default
                     });
                 }
